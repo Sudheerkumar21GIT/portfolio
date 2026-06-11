@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borra Sudheer Kumar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0e17;
+      --bg2: #111827;
+      --bg3: #1a2236;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --border: rgba(255,255,255,0.08);
+      --card: rgba(255,255,255,0.04);
+      --font: 'Space Grotesk', sans-serif;
+      --mono: 'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 48px;
+      background: rgba(10,14,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--mono); font-size: 14px; color: var(--accent); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 48px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(42px, 7vw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; max-width: 800px; margin-bottom: 24px; }
+    .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 40px; line-height: 1.6; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+    .tag { font-family: var(--mono); font-size: 12px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); background: var(--card); }
+    .tag.hot { border-color: rgba(0,212,255,0.3); color: var(--accent); background: rgba(0,212,255,0.05); }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { padding: 14px 28px; background: var(--accent); color: #0a0e17; font-family: var(--font); font-weight: 600; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; transition: opacity 0.2s, transform 0.2s; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-outline { padding: 14px 28px; background: transparent; color: var(--text); font-family: var(--font); font-weight: 500; font-size: 15px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-1px); }
+
+    section { padding: 96px 48px; }
+    .section-label { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 48px; }
+
+    .about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .about-text p strong { color: var(--text); }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+    .stat-num { font-family: var(--mono); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-size: 13px; color: var(--muted); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 28px; transition: border-color 0.2s, transform 0.2s; }
+    .skill-card:hover { border-color: rgba(0,212,255,0.2); transform: translateY(-3px); }
+    .skill-card-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+    .skill-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+    .skill-card p { font-size: 14px; color: var(--muted); }
+
+    .projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .project-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 32px; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.2s; }
+    .project-card:hover { border-color: rgba(0,212,255,0.2); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-badge { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 4px; margin-bottom: 16px; background: rgba(0,212,255,0.08); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+    .project-badge.research { background: rgba(124,58,237,0.1); color: #a78bfa; border-color: rgba(124,58,237,0.3); }
+    .project-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .project-card p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ptag { font-size: 12px; padding: 4px 10px; border-radius: 4px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+
+    .contact-inner { max-width: 560px; margin: 0 auto; text-align: center; }
+    .contact-inner .section-title { margin-bottom: 16px; }
+    .contact-inner p { color: var(--muted); margin-bottom: 40px; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    footer { padding: 32px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    footer p { font-size: 13px; color: var(--muted); font-family: var(--mono); }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero, section { padding-left: 24px; padding-right: 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">BSK.dev</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">EEE + CS Minor · GVP College of Engineering</p>
+  <h1>Borra Sudheer Kumar<br><span>builds things that matter</span></h1>
+  <p class="hero-sub">Electrical engineer with a software edge — Arduino, Python, web dev, and a growing interest in quantum systems.</p>
+  <div class="hero-tags">
+    <span class="tag hot">Python</span>
+    <span class="tag hot">HTML / CSS / JS</span>
+    <span class="tag">Arduino & Microcontrollers</span>
+    <span class="tag">Matlab</span>
+    <span class="tag">NI LabVIEW</span>
+    <span class="tag">LTspice</span>
+    <span class="tag hot">IoT Systems</span>
+    <span class="tag">Japanese (conversational)</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">See my work</a>
+    <a href="mailto:borrasudheerkumar2109@gmail.com" class="btn-outline">Get in touch</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a 3rd-year B.Tech student at <strong>Gayatri Vidya Parishad College of Engineering</strong>, majoring in Electrical and Electronics Engineering with a minor in Computer Science.</p>
+      <p>My work sits at the intersection of hardware and software — I build systems that combine microcontrollers, sensors, and code to solve real engineering problems.</p>
+      <p>Outside academics, I've represented my district in cricket, led the IIC and NSS clubs as student coordinator, and I'm currently exploring <strong>quantum-assisted traffic control systems</strong> as a research direction.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">8.41</div>
+        <div class="stat-label">CGPA (3rd semester)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">600<span style="font-size:16px">/600</span></div>
+        <div class="stat-label">Class X score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Languages spoken</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Hardware projects built</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <div class="section-title">What I work with</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <span class="skill-card-icon">⚡</span>
+      <h3>Electrical Engineering</h3>
+      <p>Circuit design with LTspice, simulation in Matlab, lab instrumentation with NI LabVIEW, AutoCAD drafting.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-card-icon">🤖</span>
+      <h3>Embedded Systems</h3>
+      <p>Arduino microcontrollers, sensor integration, servo/stepper motor control, IR sensing and autonomous systems.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-card-icon">💻</span>
+      <h3>Software Development</h3>
+      <p>Python scripting and automation, C programming, web development with HTML, CSS, and JavaScript.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-card-icon">🌐</span>
+      <h3>Languages</h3>
+      <p>Native in Telugu and Hindi, bilingual in English, conversational Japanese at intermediate level (Level 15).</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Things I've built</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="project-badge">Hardware · IoT</span>
+      <h3>Dual Axis Solar Tracker</h3>
+      <p>Designed a solar tracking system that automatically aligns a panel with the sun across both horizontal and vertical axes. Uses light sensors and a microcontroller to detect sunlight intensity and drive servo motors for optimal orientation — measurably improving energy output over fixed panels.</p>
+      <div class="project-tags">
+        <span class="ptag">Arduino</span>
+        <span class="ptag">Servo Motors</span>
+        <span class="ptag">IR Sensors</span>
+        <span class="ptag">C</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge">Robotics · Autonomous</span>
+      <h3>Line Follower Robot</h3>
+      <p>Built an autonomous robot that detects and follows a predefined path using IR sensors. The microcontroller processes sensor input in real time to control motor drivers, adjusting direction on the fly for accurate path tracking without human input.</p>
+      <div class="project-tags">
+        <span class="ptag">Arduino</span>
+        <span class="ptag">IR Sensors</span>
+        <span class="ptag">Motor Driver</span>
+        <span class="ptag">Embedded C</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge research">Research · In Progress</span>
+      <h3>Quantum Traffic Control System</h3>
+      <p>Ongoing research into applying quantum computing principles to traffic signal optimization. Exploring how quantum algorithms can process intersection state spaces more efficiently than classical approaches to reduce urban congestion.</p>
+      <div class="project-tags">
+        <span class="ptag">Quantum Computing</span>
+        <span class="ptag">Optimization</span>
+        <span class="ptag">Python</span>
+        <span class="ptag">Research</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Contact</div>
+    <div class="section-title">Let's work together</div>
+    <p>Open to freelance projects, collaborations, and interesting problems — especially anything at the intersection of hardware and software.</p>
+    <div class="contact-links">
+      <a href="mailto:borrasudheerkumar2109@gmail.com" class="btn-primary">Send an email</a>
+      <a href="https://www.linkedin.com/in/borra-sudheer-kumar-7026ab330" target="_blank" class="btn-outline">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Borra Sudheer Kumar</p>
+  <p>EEE · CSE Minor · GVP College of Engineering</p>
+</footer>
+
+</body>
+</html>
